@@ -1,0 +1,44 @@
+Synthetic English OCR Detection and Recognition 120K
+Copyright (c) 2026 Trần Phi
+
+This dataset and its accompanying documentation are licensed under the
+Creative Commons Attribution-NonCommercial 4.0 International License
+(CC BY-NC 4.0).
+
+You are free to share and adapt this material for non-commercial purposes,
+provided that appropriate credit is given to the original creator, a
+reference to the original dataset is provided, and significant changes are
+clearly indicated.
+
+Commercial use is not permitted under this public license.
+
+Commercial use includes, but is not limited to:
+
+- Paid products or applications
+- Paid APIs or hosted services
+- Enterprise or internal commercial deployment
+- Commercial model training
+- Commercial redistribution
+- Selling the dataset or access to it
+- Any use primarily intended for commercial advantage or monetary compensation
+
+Commercial use requires prior written permission and a separate commercial
+license from the copyright holder.
+
+Creator:
+Trần Phi
+
+Original dataset:
+https://huggingface.co/datasets/Phitran21/synthetic-ocr-en-det-rec-120k
+
+Contact:
+Email: phihhhhhhhhhh@gmail.com
+Facebook: https://www.facebook.com/share/1PqDzPQJYf/
+Website: https://toren.io.vn
+
+Official license information:
+https://creativecommons.org/licenses/by-nc/4.0/
+
+THE MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND. THE CREATOR IS NOT LIABLE FOR ANY CLAIM, DAMAGE, LOSS, OR OTHER
+LIABILITY ARISING FROM THE USE OF THE MATERIAL.
