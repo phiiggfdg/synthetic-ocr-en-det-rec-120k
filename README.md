@@ -1,8 +1,15 @@
 <div align="center">
 
-# Synthetic English OCR Detection and Recognition 120K
+# Synthetic English OCR Detection and Recognition 240K
 
-### 120,792 synthetic English OCR images for text detection and recognition
+### 240,000 aligned synthetic English OCR pairs for text detection and recognition
+
+> **Current release: v2.0 — 240,000 paired samples**
+>
+> The GitHub and Hugging Face repository names still contain `120k` because
+> they are the stable names of the original release. They are intentionally
+> retained so existing links, posts, citations, stars, and download scripts
+> continue to work. The current dataset contains **240K pairs**, not 120K.
 
 ## License
 
@@ -15,7 +22,8 @@ Commercial use requires prior written permission from the author.
 [![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-blue.svg)](LICENSE)
 [![Language](https://img.shields.io/badge/Language-English-green.svg)](#dataset-language)
 [![OCR](https://img.shields.io/badge/Task-OCR-orange.svg)](#supported-tasks)
-[![Samples](https://img.shields.io/badge/Samples-120%2C792-purple.svg)](#dataset-summary)
+[![Samples](https://img.shields.io/badge/Paired%20Samples-240%2C000-purple.svg)](#dataset-summary)
+[![Version](https://img.shields.io/badge/Version-v2.0-informational.svg)](#version-history)
 
 **Created by Trần Phi**
 
@@ -29,19 +37,53 @@ Commercial use requires prior written permission from the author.
 
 ---
 
+## Important Dataset Size Notice
+
+The current release contains exactly:
+
+- **240,000 full detector images**
+- **240,000 matching recognition crops**
+- **240,000 detector JSONL records**
+- **240,000 recognizer JSONL records**
+- **480,000 JPEG files in total**
+
+Each numeric sample ID has one detector image and one recognizer crop:
+
+```text
+images/en_00000001.jpg  ↔  crops/en_00000001.jpg
+images/en_00000002.jpg  ↔  crops/en_00000002.jpg
+...
+images/en_00240000.jpg  ↔  crops/en_00240000.jpg
+```
+
+This means the dataset contains **240,000 aligned OCR pairs**. The 480,000 JPEG
+files are two representations of those 240,000 samples, not 480,000
+independent text samples.
+
+The stable repository identifier remains:
+
+```text
+synthetic-ocr-en-det-rec-120k
+```
+
+The `120k` suffix is a legacy name from v1.0. The repository was expanded in
+place to preserve old URLs and citations.
+
 ## Overview
 
-**Synthetic English OCR Detection and Recognition 120K** is a large synthetic dataset for training and evaluating English optical character recognition systems.
+**Synthetic English OCR Detection and Recognition 240K** is a large synthetic
+dataset for training and evaluating English optical character recognition
+systems.
 
 It contains:
 
-- **120,792 full-size detector images**
-- **120,792 cropped recognition images**
+- **240,000 full-size detector images**
+- **240,000 cropped recognition images**
 - Polygon-based text-region annotations
 - Ground-truth English transcriptions
 - Rotation and crop metadata
 - JSONL annotation files
-- Separate detector and recognizer packages
+- Separate but ID-aligned detector and recognizer packages
 
 The dataset supports both major stages of a complete OCR pipeline:
 
@@ -59,21 +101,28 @@ Text recognition
 English text
 ```
 
-The full dataset is hosted on Hugging Face:
+The complete dataset is hosted on Hugging Face:
 
 > https://huggingface.co/datasets/Phitran21/synthetic-ocr-en-det-rec-120k
+
+The URL contains the legacy `120k` repository name, while the current release
+contains 240,000 paired samples.
 
 ## Dataset Summary
 
 | Property | Value |
 |---|---:|
-| Dataset name | Synthetic English OCR Detection and Recognition 120K |
+| Dataset title | Synthetic English OCR Detection and Recognition 240K |
+| Stable repository name | synthetic-ocr-en-det-rec-120k |
+| Current version | v2.0 |
 | Creator | Trần Phi |
 | Language | English |
-| Full detector images | 120,792 |
-| Recognition crops | 120,792 |
-| Detector records | 120,792 |
-| Recognizer records | 120,792 |
+| Paired OCR samples | 240,000 |
+| Full detector images | 240,000 |
+| Recognition crops | 240,000 |
+| Total JPEG files | 480,000 |
+| Detector records | 240,000 |
+| Recognizer records | 240,000 |
 | Annotation format | JSON Lines |
 | Detection annotation | Multi-point polygon |
 | Image format | JPEG |
@@ -121,7 +170,7 @@ Samples include differences in:
 
 ## Download
 
-The full files are distributed through Hugging Face:
+The complete files are distributed through Hugging Face.
 
 ### Dataset page
 
@@ -143,8 +192,11 @@ Download the complete dataset:
 hf download \
   Phitran21/synthetic-ocr-en-det-rec-120k \
   --repo-type dataset \
-  --local-dir synthetic-ocr-en-det-rec-120k
+  --local-dir synthetic-ocr-en-det-rec-240k
 ```
+
+The local directory may use `240k` even though the stable remote repository
+name still uses `120k`.
 
 ### Clone using Git LFS
 
@@ -168,7 +220,12 @@ synthetic-ocr-en-det-rec-120k/
 │       ├── part_002.zip
 │       ├── part_003.zip
 │       ├── part_004.zip
-│       └── part_005.zip
+│       ├── part_005.zip
+│       ├── part_006.zip
+│       ├── part_007.zip
+│       ├── part_008.zip
+│       ├── part_009.zip
+│       └── part_010.zip
 │
 └── recognizer/
     ├── recognizer.jsonl
@@ -177,10 +234,28 @@ synthetic-ocr-en-det-rec-120k/
         ├── part_002.zip
         ├── part_003.zip
         ├── part_004.zip
-        └── part_005.zip
+        ├── part_005.zip
+        ├── part_006.zip
+        ├── part_007.zip
+        ├── part_008.zip
+        ├── part_009.zip
+        └── part_010.zip
 ```
 
-The image collections are split into approximately equal ZIP archives to simplify downloading, transfer, integrity checking, and extraction.
+The image collections are split into approximately equal ZIP archives to
+simplify downloading, transfer, integrity checking, and extraction.
+
+### v2.0 archive extension
+
+The additional samples introduced for the 240K release are stored in:
+
+| ZIP part | Sample ID range | Files in each detector/recognizer ZIP |
+|---|---:|---:|
+| `part_006.zip` | 120791–144632 | 23,842 |
+| `part_007.zip` | 144633–168474 | 23,842 |
+| `part_008.zip` | 168475–192316 | 23,842 |
+| `part_009.zip` | 192317–216158 | 23,842 |
+| `part_010.zip` | 216159–240000 | 23,842 |
 
 ## File Descriptions
 
@@ -193,9 +268,15 @@ detector/images/part_002.zip
 detector/images/part_003.zip
 detector/images/part_004.zip
 detector/images/part_005.zip
+detector/images/part_006.zip
+detector/images/part_007.zip
+detector/images/part_008.zip
+detector/images/part_009.zip
+detector/images/part_010.zip
 ```
 
-The detector subset is used to train models that locate text inside complete images.
+The detector subset is used to train models that locate text inside complete
+images.
 
 Relationship:
 
@@ -227,9 +308,15 @@ recognizer/crops/part_002.zip
 recognizer/crops/part_003.zip
 recognizer/crops/part_004.zip
 recognizer/crops/part_005.zip
+recognizer/crops/part_006.zip
+recognizer/crops/part_007.zip
+recognizer/crops/part_008.zip
+recognizer/crops/part_009.zip
+recognizer/crops/part_010.zip
 ```
 
-The recognizer subset is used to train models that convert cropped text images into English text.
+The recognizer subset is used to train models that convert cropped text images
+into English text.
 
 Relationship:
 
@@ -249,6 +336,24 @@ Each record contains:
 - Original polygon
 - Crop bounding box
 - Rotation angle
+
+## Pair Alignment
+
+The detector and recognizer subsets are aligned by numeric sample ID:
+
+```text
+Detector image:     images/en_00012345.jpg
+Recognizer crop:   crops/en_00012345.jpg
+Detector record:   detector JSONL record for ID 00012345
+Recognizer record: recognizer JSONL record for ID 00012345
+Ground-truth text: identical in both records
+```
+
+The two subsets can be trained independently or combined in an end-to-end OCR
+pipeline.
+
+When splitting the dataset into training, validation, and test sets, use the
+same IDs for both subsets to preserve pair alignment.
 
 ## Detector Annotation Format
 
@@ -296,7 +401,9 @@ Example:
 | `font` | Font used during generation |
 | `synthetic` | Indicates synthetic generation |
 
-The polygons use multiple ordered coordinate points rather than only four rectangle corners. This provides a more detailed boundary around rotated or transformed text.
+The polygons use multiple ordered coordinate points rather than only four
+rectangle corners. This provides a more detailed boundary around rotated or
+transformed text.
 
 ## Recognizer Annotation Format
 
@@ -356,7 +463,8 @@ extracted_detector/
 └── images/
     ├── en_00000001.jpg
     ├── en_00000002.jpg
-    └── ...
+    ├── ...
+    └── en_00240000.jpg
 ```
 
 Use these files with:
@@ -382,7 +490,8 @@ extracted_recognizer/
 └── crops/
     ├── en_00000001.jpg
     ├── en_00000002.jpg
-    └── ...
+    ├── ...
+    └── en_00240000.jpg
 ```
 
 Use these files with:
@@ -467,6 +576,13 @@ print("Detector records:", detector_count)
 print("Recognizer records:", recognizer_count)
 ```
 
+Expected output for v2.0:
+
+```text
+Detector records: 240000
+Recognizer records: 240000
+```
+
 Check archive integrity on Ubuntu:
 
 ```bash
@@ -487,11 +603,11 @@ The dataset is provided as one complete collection.
 
 A practical experimental split is:
 
-| Split | Percentage |
-|---|---:|
-| Training | 90% |
-| Validation | 5% |
-| Test | 5% |
+| Split | Percentage | Approximate samples |
+|---|---:|---:|
+| Training | 90% | 216,000 |
+| Validation | 5% | 12,000 |
+| Test | 5% | 12,000 |
 
 Use a fixed random seed so experiments can be reproduced.
 
@@ -534,6 +650,9 @@ for split_name, split_records in splits.items():
     print(split_name, len(split_records))
 ```
 
+If creating detector and recognizer splits, use the same selected sample IDs in
+both JSONL files.
+
 ## Compatible OCR Architectures
 
 The dataset format can be adapted for many OCR architectures and toolkits.
@@ -549,7 +668,8 @@ Potential detector architectures include:
 - Polygon regression models
 - Custom text-region detectors
 
-Some frameworks require four-point quadrilaterals or rectangular bounding boxes. Convert the multi-point polygons during preprocessing when necessary.
+Some frameworks require four-point quadrilaterals or rectangular bounding
+boxes. Convert the multi-point polygons during preprocessing when necessary.
 
 ### Text recognition
 
@@ -564,7 +684,31 @@ Potential recognizer architectures include:
 - Custom CNN-RNN recognizers
 - Mobile ONNX recognition models
 
-Compatibility may require converting the JSONL annotations into the target framework's expected format.
+Compatibility may require converting the JSONL annotations into the target
+framework's expected format.
+
+## Data Quality and Validation
+
+The annotations were generated automatically as part of the same synthetic
+rendering pipeline that produced the images and crops.
+
+Because the text, polygon, crop, and transcription originate from the same
+pipeline, labels are expected to align closely with their corresponding images.
+
+The v2.0 dataset was packaged with the following checks:
+
+- Detector and recognizer JSON syntax
+- Continuous sample IDs through `00240000`
+- Matching detector and recognizer IDs
+- Matching detector and recognizer text
+- Missing image and crop detection
+- Duplicate-ID detection
+- Duplicate-text checks for the newly generated extension
+- ZIP path verification
+- ZIP CRC verification
+
+Users should still perform independent validation before training production
+systems.
 
 ## Intended Uses
 
@@ -625,9 +769,11 @@ It may not fully represent:
 - Every English font or writing style
 - Every document layout
 
-Some source sentences may also be unusual, imperfect, or semantically unnatural.
+Some source sentences may also be unusual, imperfect, or semantically
+unnatural.
 
-For production systems, combining this dataset with legally compatible real-world OCR datasets is recommended.
+For production systems, combining this dataset with legally compatible
+real-world OCR datasets is recommended.
 
 Users should independently validate:
 
@@ -673,14 +819,16 @@ You may not:
 - Claim authorship of the original dataset
 - Remove attribution notices
 
-See the repository's [`LICENSE`](LICENSE) file for the applicable licensing notice.
+See the repository's [`LICENSE`](LICENSE) file for the applicable licensing
+notice.
 
 ## Attribution
 
 Recommended attribution:
 
 ```text
-Synthetic English OCR Detection and Recognition 120K
+Synthetic English OCR Detection and Recognition 240K
+Version 2.0
 Created by Trần Phi
 Hugging Face: Phitran21/synthetic-ocr-en-det-rec-120k
 License: CC BY-NC 4.0
@@ -690,24 +838,29 @@ Recommended model-card attribution:
 
 ```text
 This model was trained using the Synthetic English OCR Detection
-and Recognition 120K dataset created by Trần Phi.
+and Recognition 240K dataset (v2.0), created by Trần Phi.
 
 Dataset:
 https://huggingface.co/datasets/Phitran21/synthetic-ocr-en-det-rec-120k
 ```
 
+The Hugging Face URL contains the legacy `120k` repository identifier for
+backward compatibility.
+
 ## Citation
 
-When using this dataset in a publication, model card, repository, or research project, please cite:
+When using this dataset in a publication, model card, repository, or research
+project, please cite:
 
 ```bibtex
-@dataset{tran_phi_synthetic_ocr_en_120k,
+@dataset{tran_phi_synthetic_ocr_en_240k,
   author       = {Trần Phi},
-  title        = {Synthetic English OCR Detection and Recognition 120K},
+  title        = {Synthetic English OCR Detection and Recognition 240K},
   year         = {2026},
+  version      = {2.0},
   publisher    = {Hugging Face},
   url          = {https://huggingface.co/datasets/Phitran21/synthetic-ocr-en-det-rec-120k},
-  note         = {English synthetic OCR dataset for text detection and recognition}
+  note         = {240,000 aligned English synthetic OCR pairs for text detection and recognition}
 }
 ```
 
@@ -722,7 +875,9 @@ Creator and maintainer of the dataset.
 - Facebook: [Contact through Facebook](https://www.facebook.com/share/1PqDzPQJYf/)
 - Email: `phihhhhhhhhhh@gmail.com`
 
-Email is checked infrequently. For public technical questions, bug reports, or dataset discussions, please use GitHub Issues or the Hugging Face Community tab.
+Email is checked infrequently. For public technical questions, bug reports, or
+dataset discussions, please use GitHub Issues or the Hugging Face Community
+tab.
 
 ## Contact and Support
 
@@ -744,9 +899,11 @@ https://huggingface.co/datasets/Phitran21/synthetic-ocr-en-det-rec-120k/discussi
 
 ## Contributing
 
-Contributions that improve documentation, validation tools, loaders, converters, or dataset usage examples are welcome.
+Contributions that improve documentation, validation tools, loaders,
+converters, or dataset usage examples are welcome.
 
-Do not submit copyrighted images, fonts, text collections, or other materials without appropriate permission.
+Do not submit copyrighted images, fonts, text collections, or other materials
+without appropriate permission.
 
 Before submitting a pull request:
 
@@ -756,26 +913,35 @@ Before submitting a pull request:
 4. Avoid changing annotation semantics without discussion.
 5. Document any format conversion clearly.
 
-## Version
+## Version History
 
-Current release:
+### v2.0 — Current release
 
-```text
-v1.0
-```
-
-Release contents:
-
-- 120,792 full detector images
-- 120,792 recognition crops
+- 240,000 full detector images
+- 240,000 recognition crops
+- 240,000 aligned detector/recognizer pairs
+- 480,000 JPEG files in total
 - Detector JSONL annotations
 - Recognizer JSONL annotations
+- Ten detector ZIP archives
+- Ten recognizer ZIP archives
+- Continuous IDs through `en_00240000.jpg`
+
+### v1.0 — Legacy 120K release
+
+- Initial approximately 120K paired OCR release
 - Five detector ZIP archives
 - Five recognizer ZIP archives
+- Original stable repository name:
+  `synthetic-ocr-en-det-rec-120k`
+
+The repository name was retained when v2.0 expanded the dataset to 240K so old
+links, posts, citations, and scripts would remain valid.
 
 ## Acknowledgements
 
-This project benefits from the broader open-source OCR, computer vision, Python, machine-learning, and font-tooling communities.
+This project benefits from the broader open-source OCR, computer vision,
+Python, machine-learning, and font-tooling communities.
 
 If this dataset is useful to your work:
 
@@ -786,8 +952,10 @@ If this dataset is useful to your work:
 
 <div align="center">
 
-### Download the complete dataset on Hugging Face
+### Download the complete 240K dataset on Hugging Face
 
-[![Open Dataset](https://img.shields.io/badge/Open%20Dataset-Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface)](https://huggingface.co/datasets/Phitran21/synthetic-ocr-en-det-rec-120k)
+[![Open Dataset](https://img.shields.io/badge/Open%20240K%20Dataset-Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface)](https://huggingface.co/datasets/Phitran21/synthetic-ocr-en-det-rec-120k)
+
+### The repository URL uses the legacy `120k` name; the current release contains 240,000 pairs.
 
 </div>
